@@ -124,14 +124,17 @@ return;
 }
 
 const bmi=w/((h/100)*(h/100));
+const bmiCategory=age<18?"Not categorized (adult ranges do not apply)":
+  bmi<18.5?"Below the usual adult range":
+  bmi<25?"Usual adult range":
+  bmi<30?"Above the usual adult range":"High BMI range";
 const symptoms=[...document.querySelectorAll(".symptom:checked")].map(x=>x.value);
 const result=document.getElementById("result");
 
 result.innerHTML="<h3>Your Body Health Summary</h3>"+
 "<p><b>Age:</b> "+age+" years</p>"+
 "<p><b>BMI:</b> "+bmi.toFixed(1)+"</p>"+
-"<p><b>BMI category (adult screening):</b> "+
-(bmi<18.5?"Below the usual adult range":bmi<25?"Usual adult range":bmi<30?"Above the usual adult range":"High BMI range")+"</p>"+
+"<p><b>BMI category (adult screening):</b> "+bmiCategory+"</p>"+
 "<p><b>Blood pressure reading:</b> "+(bp?bp+" mmHg (systolic only)":"Not provided")+"</p>"+
 "<p><b>Heart rate reading:</b> "+(heart?heart+" bpm":"Not provided")+"</p>"+
 "<p><b>Sleep:</b> "+document.getElementById("sleep").value+"</p>"+
@@ -142,8 +145,8 @@ result.innerHTML="<h3>Your Body Health Summary</h3>"+
 "<p><b>Other concerns:</b> "+document.getElementById("other").value.replace(/[<>&"]/g," ")+"</p>"+
 "<p><b>Next step:</b> Use this summary to discuss concerns with a healthcare professional. Seek urgent care for severe or sudden symptoms.</p>";
 result.style.display="block";
+sessionStorage.setItem("bodyReport",result.innerText);
 }
 </script>
 </body>
 </html>
-sessionStorage.setItem("bodyReport", result.innerText);

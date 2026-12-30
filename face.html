@@ -19,7 +19,6 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:0}
 label{display:block;padding:8px 0}
 #camera{display:none}
 #preview{display:none}
-sessionStorage.setItem("faceReport", result.innerText);
 .result{background:#183d48;padding:15px;border-radius:12px;line-height:1.6}
 </style>
 </head>
@@ -76,18 +75,6 @@ sessionStorage.setItem("faceReport", result.innerText);
 
 <p><b>Privacy:</b> Camera and photo previews stay in this browser page. They are not sent to an AI service or stored by this demo.</p>
 <p><b>Medical notice:</b> This page does not diagnose diseases. A photograph cannot reliably identify internal health conditions. Seek medical advice for concerning or changing skin features.</p>
-function importCheckups() {
-  const face = sessionStorage.getItem("faceReport") || "No face report saved.";
-  const body = sessionStorage.getItem("bodyReport") || "No body report saved.";
-  const symptoms = sessionStorage.getItem("symptomReport") || "No symptom report saved.";
-
-  document.getElementById("concerns").value =
-    [face, symptoms].join("\n\n");
-
-  document.getElementById("measurements").value = body;
-
-  alert("Checkup summaries imported!");
-}
 <script>
 let stream=null;
 
@@ -151,6 +138,7 @@ result.innerHTML="<h3>Your Observation Summary</h3>"+
 "<p><b>Additional symptoms:</b> "+(symptoms.replace(/[<>&"]/g," ")||"None entered")+"</p>"+
 "<p>This is a summary of your answers, not an AI diagnosis. Consult a healthcare professional if a concern persists, worsens or changes.</p>";
 result.style.display="block";
+sessionStorage.setItem("faceReport",result.innerText);
 }
 </script>
 </body>

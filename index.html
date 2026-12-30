@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
 <meta name="theme-color" content="#0d9488">
 <meta name="mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
@@ -33,7 +34,6 @@ nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
 .emergency a{color:white;font-weight:bold}
 footer{text-align:center;padding:25px;color:#9db4c4;font-size:12px}
 </style>
-</head>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -43,6 +43,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+</head>
 <body>
 
 
@@ -84,6 +85,18 @@ if ("serviceWorker" in navigator) {
 <div class="emoji">🤖</div>
 <h3>AI Health Assistant</h3>
 <p>Explore your health assistant dashboard.</p>
+</a>
+
+<a class="card" href="ai-doctor.html">
+<div class="emoji">💬</div>
+<h3>AI Doctor Demo</h3>
+<p>Get general health information from the demonstration assistant.</p>
+</a>
+
+<a class="card" href="health-report.html">
+<div class="emoji">📋</div>
+<h3>Health Report</h3>
+<p>Combine your checkup notes into a printable personal summary.</p>
 </a>
 
 </div>

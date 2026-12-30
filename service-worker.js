@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-healthcheck-v1";
+const CACHE_NAME = "ai-healthcheck-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -9,7 +9,8 @@ const FILES_TO_CACHE = [
   "./symptoms.html",
   "./ai-doctor.html",
   "./health-report.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon.svg"
 ];
 
 self.addEventListener("install", event => {

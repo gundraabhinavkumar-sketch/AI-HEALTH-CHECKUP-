@@ -101,12 +101,9 @@ result.innerHTML="<h2>Your Symptom Summary</h2>"+
 }
 result.style.display="block";
 result.scrollIntoView({behavior:"smooth"});
+sessionStorage.setItem("symptomReport",result.innerText);
 }
 </script>
 
 </body>
 </html>
-sessionStorage.setItem(
-  "symptomReport",
-  result.innerText
-);
