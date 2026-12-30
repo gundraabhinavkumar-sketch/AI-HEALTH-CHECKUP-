@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,113 +7,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI HealthCheck</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f7fc;
-  color: #18324b;
-}
-header {
-  background: #0759a5;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-main {
-  max-width: 650px;
-  margin: 35px auto;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 4px 18px #0001;
-}
-h1 { color: #0759a5; }
-button {
-  background: #0875cf;
-  color: white;
-  border: 0;
-  border-radius: 9px;
-  padding: 14px 20px;
-  font-size: 16px;
-}
-input, select {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0 18px;
-  box-sizing: border-box;
-}
-#assessment { display: none; }
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #64748b;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fb;color:#183047}
+header{background:#087f8c;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:27px}
+main{max-width:650px;margin:25px auto;padding:16px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #0000000d}
+h2{color:#087f8c}
+p{line-height:1.6;color:#536579}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd8e2;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;background:#087f8c;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
+.result{background:#e7f6f5;padding:15px;border-radius:10px;margin-top:15px}
+footer{text-align:center;padding:20px;color:#657786;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-<h2>❤️ AI HealthCheck</h2>
-Your health matters.
+<h1>💚 AI HealthCheck</h1>
+<p style="color:white">Your personal wellness companion</p>
 </header>
 
 <main>
-<section class="card" id="home">
-<h1>Welcome to AI HealthCheck</h1>
-<p>Explore your general health through guided symptom
-questions and health measurements.</p>
-<p>Understand possible warning signs and learn when
-to seek professional medical care.</p>
-<button onclick="startAssessment()">Start Health Assessment</button>
+<section class="card">
+<h2>Welcome!</h2>
+<p>Understand your health habits and take steps towards a healthier lifestyle.</p>
+<button onclick="document.getElementById('assessment').scrollIntoView()">Start Health Checkup</button>
+</section>
+
+<section class="card">
+<h2>📋 Basic Health Profile</h2>
+<label>Age</label>
+<input id="age" type="number" placeholder="Enter your age">
+<label>Height (cm)</label>
+<input id="height" type="number" placeholder="Example: 178">
+<label>Weight (kg)</label>
+<input id="weight" type="number" placeholder="Example: 85">
+<button onclick="calculateBMI()">Calculate BMI</button>
+<div id="bmiResult" class="result" style="display:none"></div>
 </section>
 
 <section class="card" id="assessment">
-<h2>Basic Health Assessment</h2>
-<label>Age</label>
-<input type="number" id="age" placeholder="Enter your age">
+<h2>🩺 Lifestyle Assessment</h2>
+<label>How many hours do you sleep?</label>
+<select id="sleep">
+<option value="">Select</option>
+<option>Less than 5 hours</option>
+<option>5–6 hours</option>
+<option>7–9 hours</option>
+<option>More than 9 hours</option>
+</select>
 
-<label>Energy level</label>
+<label>How often do you exercise?</label>
+<select id="exercise">
+<option value="">Select</option>
+<option>Never</option>
+<option>Sometimes</option>
+<option>3–5 days a week</option>
+<option>Daily</option>
+</select>
+
+<label>How is your energy level?</label>
 <select id="energy">
-<option>Normal</option>
+<option value="">Select</option>
 <option>Low</option>
+<option>Normal</option>
 <option>High</option>
 </select>
 
-<label>Any symptoms?</label>
-<select id="symptoms">
-<option>No symptoms</option>
-<option>Headache</option>
-<option>Fatigue</option>
-<option>Fever</option>
-<option>Other</option>
-</select>
+<button onclick="showAssessment()">View My Wellness Summary</button>
+<div id="summary" class="result" style="display:none"></div>
+</section>
 
-<button onclick="submitAssessment()">Submit</button>
-<p id="result"></p>
+<section class="card">
+<h2>🤖 AI Health Assistant</h2>
+<p>AI assistance will be added in a future version. For now, this website provides basic wellness calculations and information.</p>
 </section>
 </main>
 
 <footer>
-Demo only. Not a medical diagnosis or emergency service.
+<p>AI HealthCheck | Wellness information, not a medical diagnosis.</p>
 </footer>
 
 <script>
-function startAssessment() {
- document.getElementById("home").style.display = "none";
- document.getElementById("assessment").style.display = "block";
+function calculateBMI(){
+const h=Number(document.getElementById('height').value);
+const w=Number(document.getElementById('weight').value);
+const result=document.getElementById('bmiResult');
+if(h<=0||w<=0){
+alert("Please enter valid height and weight.");
+return;
 }
-
-function submitAssessment() {
- const age = Number(document.getElementById("age").value);
- if (!Number.isInteger(age) || age < 1 || age > 120) {
-   alert("Please enter a valid age.");
-   return;
- }
- document.getElementById("result").innerText =
- "Thank you! This is a demonstration assessment, not a diagnosis. Consult a healthcare professional about concerning symptoms.";
+const bmi=w/((h/100)*(h/100));
+let category="Outside the standard adult BMI range";
+if(bmi<18.5)category="Below the standard adult range";
+else if(bmi<25)category="Standard adult range";
+else if(bmi<30)category="Above the standard adult range";
+else category="Higher adult BMI range";
+result.style.display="block";
+result.innerHTML="<h3>Your BMI: "+bmi.toFixed(1)+"</h3><p>"+category+"</p><small>BMI is a screening measure, not a diagnosis. Adult categories may not apply to everyone.</small>";
+}
+function showAssessment(){
+const s=document.getElementById('sleep').value;
+const e=document.getElementById('exercise').value;
+const n=document.getElementById('energy').value;
+if(!s||!e||!n){
+alert("Please answer all three questions.");
+return;
+}
+const result=document.getElementById('summary');
+result.style.display="block";
+result.innerHTML="<h3>Your wellness summary</h3><p>Sleep: "+s+"</p><p>Exercise: "+e+"</p><p>Energy: "+n+"</p><p>Use these answers to reflect on your habits. Aim for regular sleep, physical activity and balanced meals.</p><small>This is general wellness information, not a medical assessment.</small>";
 }
 </script>
 </body>
