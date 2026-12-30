@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c32">
+<title>AI HealthCheck | Your Health Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071c32;color:white}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold;color:#55e5ce}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{padding:48px 20px 35px;text-align:center;background:linear-gradient(145deg,#103c58,#071c32)}
+.hero h1{font-size:34px;margin:12px 0}
+.hero h1 span{color:#55e5ce}
+.hero p{color:#c3d8e5;line-height:1.6;max-width:500px;margin:12px auto 24px}
+.btn{display:inline-block;background:#55e5ce;color:#071c32;padding:14px 23px;border-radius:12px;text-decoration:none;font-weight:bold}
+.section{padding:28px 18px}
+.section h2{font-size:23px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:#102b43;padding:19px 14px;border-radius:15px;border:1px solid #24465c;text-decoration:none;color:white}
+.card .emoji{font-size:30px}
+.card h3{font-size:17px;margin:13px 0 8px}
+.card p{font-size:13px;color:#c0d0dc;line-height:1.5}
+.card:hover{border-color:#55e5ce}
+.info{background:#102b43;padding:20px;border-radius:15px;line-height:1.6;color:#d4e2ec}
+.emergency{background:#51232c;border:1px solid #a74b56;padding:20px;border-radius:15px;line-height:1.6}
+.emergency a{color:white;font-weight:bold}
+footer{text-align:center;padding:25px;color:#9db4c4;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💚 AI HealthCheck</div>
+<nav><a href="dashboard.html">Dashboard</a></nav>
+</header>
+
+<section class="hero">
+<div style="font-size:48px">🩺</div>
+<h1>Your Health.<br><span>Smarter Care.</span></h1>
+<p>Your digital health assistant for symptom guidance, wellness assessments and understanding visible health concerns.</p>
+<a class="btn" href="dashboard.html">Start Health Checkup →</a>
+</section>
+
+<section class="section">
+<h2>Explore Health Checkups</h2>
+<div class="cards">
+
+<a class="card" href="face.html">
+<div class="emoji">📸</div>
+<h3>Face Checkup</h3>
+<p>Upload a face photo and review visible skin concerns.</p>
+</a>
+
+<a class="card" href="body.html">
+<div class="emoji">🧍</div>
+<h3>Body Checkup</h3>
+<p>Review body measurements, lifestyle and wellness.</p>
+</a>
+
+<a class="card" href="symptoms.html">
+<div class="emoji">🩺</div>
+<h3>Symptom Check</h3>
+<p>Record symptoms and understand possible next steps.</p>
+</a>
+
+<a class="card" href="dashboard.html">
+<div class="emoji">🤖</div>
+<h3>AI Health Assistant</h3>
+<p>Explore your health assistant dashboard.</p>
+</a>
+
+</div>
+</section>
+
+<section class="section">
+<h2>Emergency Support</h2>
+<div class="emergency">
+<strong>🚨 Need urgent medical help?</strong>
+<p>For severe chest pain, serious breathing difficulty, unconsciousness or stroke warning signs, seek emergency care immediately. Do not wait for an online assessment.</p>
+<a href="tel:112">Call India's emergency number 112</a>
+</div>
+</section>
+
+<section class="section">
+<h2>Important Health Information</h2>
+<div class="info">
+AI HealthCheck provides health information and screening guidance. It is not a doctor and cannot guarantee diagnoses or predict every medical emergency. Photos cannot reveal all internal health conditions. Always consult a qualified healthcare professional for medical concerns.
+</div>
+</section>
+
+<footer>
+© 2026 AI HealthCheck | Your Health Matters 💚
+</footer>
+
+</body>
+</html>
