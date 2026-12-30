@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c32">
+<title>AI HealthCheck - AI Doctor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c32;color:white;font-family:Arial,sans-serif;padding:18px}
+h1{color:#55e5ce}
+.card{background:#102b43;padding:18px;border-radius:15px;margin:15px 0}
+.chat{height:350px;overflow-y:auto;background:#081d30;padding:12px;border-radius:12px}
+.message{padding:12px;margin:10px 0;border-radius:12px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#1b4350}
+.user{background:#24506c;text-align:right}
+textarea{width:100%;padding:13px;border-radius:10px;margin-top:12px}
+button{padding:13px;border:0;border-radius:10px;background:#55e5ce;color:#071c32;font-weight:bold;margin-top:10px}
+.note{color:#c4d7e3;line-height:1.6;font-size:13px}
+</style>
+</head>
+<body>
+
+<a href="dashboard.html" style="color:#55e5ce">← Back to Dashboard</a>
+
+<h1>🤖 AI Doctor Assistant</h1>
+<p style="color:#c4d7e3">Your health information assistant.</p>
+
+<div class="card">
+<div class="chat" id="chat">
+<div class="message bot">
+Hello! 👋 Welcome to AI HealthCheck.
+
+I can help you organise your health concerns and provide general health information.
+
+What health concern would you like to discuss?
+</div>
+</div>
+
+<textarea id="question" rows="3" placeholder="Describe your health concern..."></textarea>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+
+<div class="card">
+<h3>Suggested questions</h3>
+<button onclick="ask('How can I improve my sleep?')">Improve my sleep</button>
+<button onclick="ask('How can I maintain a healthy lifestyle?')">Healthy lifestyle</button>
+<button onclick="ask('What should I do about a headache?')">Headache guidance</button>
+</div>
+
+<div class="card note">
+<strong>Medical safety notice</strong>
+<p>This is currently a demonstration assistant with preset guidance, not a connected AI doctor. It cannot diagnose or predict diseases. For medical decisions, consult a qualified healthcare professional.</p>
+<p>For severe chest pain, serious breathing difficulty, unconsciousness or stroke warning signs, call India's emergency number 112 immediately.</p>
+</div>
+
+<script>
+function addMessage(message,type){
+const chat=document.getElementById("chat");
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=message;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function ask(question){
+document.getElementById("question").value=question;
+sendMessage();
+}
+
+function sendMessage(){
+const input=document.getElementById("question");
+const question=input.value.trim();
+if(!question)return;
+
+addMessage(question,"user");
+input.value="";
+
+const q=question.toLowerCase();
+let answer="Thank you for sharing. I cannot assess this concern reliably yet because the live AI service has not been connected. Please describe when it started, how severe it is and whether it is getting worse. A healthcare professional can assess your symptoms.";
+
+if(q.includes("sleep")){
+answer="For better sleep, try a consistent sleep schedule, reduce screen use before bedtime, avoid late caffeine and create a quiet sleeping environment. Persistent sleep problems deserve medical advice.";
+}else if(q.includes("lifestyle")||q.includes("healthy")){
+answer="Helpful habits include regular physical activity, balanced meals, adequate sleep, hydration and routine medical checkups. Start with small changes you can maintain.";
+}else if(q.includes("headache")){
+answer="Headaches can have many causes. Rest, hydration and noting possible triggers may help. Seek urgent care for a sudden extremely severe headache, or headache with weakness, confusion, fever and stiff neck, or vision or speech changes.";
+}else if(q.includes("chest pain")||q.includes("breathing")||q.includes("unconscious")||q.includes("stroke")){
+answer="This could be an emergency. Do not wait for an online response. Call India's emergency number 112 or get emergency medical care now.";
+}
+
+setTimeout(()=>addMessage(answer,"bot"),400);
+}
+</script>
+
+</body>
+</html>
