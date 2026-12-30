@@ -34,7 +34,17 @@ nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
 footer{text-align:center;padding:25px;color:#9db4c4;font-size:12px}
 </style>
 </head>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("AI HealthCheck offline support activated"))
+      .catch(error => console.log("Service worker error:", error));
+  });
+}
+</script>
 <body>
+
 
 <header>
 <div class="logo">💚 AI HealthCheck</div>
