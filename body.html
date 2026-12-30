@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c32">
+<title>AI HealthCheck - Body Checkup</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#071c32;color:white;font-family:Arial,sans-serif}
+h1{color:#55e5ce}
+p{color:#c4d7e3;line-height:1.6}
+.card{background:#102b43;padding:18px;border-radius:15px;margin:15px 0}
+label{display:block;margin-top:13px}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:0;border-radius:8px;background:white;color:#172b3b}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{background:#55e5ce;color:#071c32;padding:14px 20px;border:0;border-radius:10px;font-weight:bold;margin-top:15px;width:100%}
+.result{background:#183d48;padding:15px;border-radius:12px;margin-top:15px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<a href="dashboard.html" style="color:#55e5ce">← Back to Dashboard</a>
+<h1>🧍 Body Checkup</h1>
+<p>Enter your physical measurements and wellness information to create a health summary.</p>
+
+<div class="card">
+<h3>Personal Details</h3>
+<label>Age</label>
+<input id="age" type="number" min="1" max="120" placeholder="Enter your age">
+
+<label>Height (cm)</label>
+<input id="height" type="number" min="30" max="250" placeholder="Example: 175">
+
+<label>Weight (kg)</label>
+<input id="weight" type="number" min="2" max="400" placeholder="Example: 70">
+</div>
+
+<div class="card">
+<h3>Physical Measurements</h3>
+<label>Blood Pressure (systolic)</label>
+<input id="bp" type="number" placeholder="Example: 120">
+
+<label>Heart Rate (beats per minute)</label>
+<input id="heart" type="number" placeholder="Example: 75">
+
+<p>Enter measurements only if you have a reliable reading. Leave blank if unknown.</p>
+</div>
+
+<div class="card">
+<h3>Daily Lifestyle</h3>
+<label>Sleep duration</label>
+<select id="sleep">
+<option>Less than 5 hours</option>
+<option>5–6 hours</option>
+<option>7–9 hours</option>
+<option>More than 9 hours</option>
+</select>
+
+<label>Physical activity</label>
+<select id="activity">
+<option>Very little</option>
+<option>Light activity</option>
+<option>Moderate activity</option>
+<option>Regular exercise</option>
+</select>
+
+<label>Energy level</label>
+<select id="energy">
+<option>Normal</option>
+<option>Low energy</option>
+<option>Very tired</option>
+<option>High energy</option>
+</select>
+
+<label>Food habits</label>
+<select id="food">
+<option>Regular balanced meals</option>
+<option>Sometimes skip meals</option>
+<option>Often skip meals</option>
+<option>Mostly processed food</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Current Physical Symptoms</h3>
+<label><input type="checkbox" class="symptom" value="Fatigue"> Fatigue</label>
+<label><input type="checkbox" class="symptom" value="Headache"> Headache</label>
+<label><input type="checkbox" class="symptom" value="Dizziness"> Dizziness</label>
+<label><input type="checkbox" class="symptom" value="Breathlessness"> Breathlessness</label>
+<label><input type="checkbox" class="symptom" value="Body pain"> Body pain</label>
+<label><input type="checkbox" class="symptom" value="Palpitations"> Palpitations</label>
+<label><input type="checkbox" class="symptom" value="No symptoms"> No symptoms</label>
+
+<label>Other concerns</label>
+<textarea id="other" placeholder="Describe any other concerns"></textarea>
+</div>
+
+<button onclick="createReport()">Generate Body Health Summary</button>
+<div id="result" class="result" style="display:none"></div>
+
+<p><b>Medical notice:</b> BMI is a screening measurement, not a diagnosis. Blood pressure and heart rate need proper measurement and interpretation. This demo cannot predict diseases or replace a doctor.</p>
+
+<script>
+function createReport(){
+const age=Number(document.getElementById("age").value);
+const h=Number(document.getElementById("height").value);
+const w=Number(document.getElementById("weight").value);
+const bp=document.getElementById("bp").value;
+const heart=document.getElementById("heart").value;
+
+if(!age||age<1||age>120||!h||h<30||h>250||!w||w<2||w>400){
+alert("Please enter valid age, height and weight.");
+return;
+}
+if(bp && (Number(bp)<40||Number(bp)>300)){
+alert("Please check your blood pressure entry.");
+return;
+}
+if(heart && (Number(heart)<20||Number(heart)>250)){
+alert("Please check your heart rate entry.");
+return;
+}
+
+const bmi=w/((h/100)*(h/100));
+const symptoms=[...document.querySelectorAll(".symptom:checked")].map(x=>x.value);
+const result=document.getElementById("result");
+
+result.innerHTML="<h3>Your Body Health Summary</h3>"+
+"<p><b>Age:</b> "+age+" years</p>"+
+"<p><b>BMI:</b> "+bmi.toFixed(1)+"</p>"+
+"<p><b>BMI category (adult screening):</b> "+
+(bmi<18.5?"Below the usual adult range":bmi<25?"Usual adult range":bmi<30?"Above the usual adult range":"High BMI range")+"</p>"+
+"<p><b>Blood pressure reading:</b> "+(bp?bp+" mmHg (systolic only)":"Not provided")+"</p>"+
+"<p><b>Heart rate reading:</b> "+(heart?heart+" bpm":"Not provided")+"</p>"+
+"<p><b>Sleep:</b> "+document.getElementById("sleep").value+"</p>"+
+"<p><b>Activity:</b> "+document.getElementById("activity").value+"</p>"+
+"<p><b>Energy:</b> "+document.getElementById("energy").value+"</p>"+
+"<p><b>Food habits:</b> "+document.getElementById("food").value+"</p>"+
+"<p><b>Symptoms:</b> "+(symptoms.join(", ")||"Not specified")+"</p>"+
+"<p><b>Other concerns:</b> "+document.getElementById("other").value.replace(/[<>&"]/g," ")+"</p>"+
+"<p><b>Next step:</b> Use this summary to discuss concerns with a healthcare professional. Seek urgent care for severe or sudden symptoms.</p>";
+result.style.display="block";
+}
+</script>
+</body>
+</html>
