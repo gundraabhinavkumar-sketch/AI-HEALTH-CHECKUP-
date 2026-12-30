@@ -107,3 +107,7 @@ result.scrollIntoView({behavior:"smooth"});
 
 </body>
 </html>
+sessionStorage.setItem(
+  "symptomReport",
+  result.innerText
+);
