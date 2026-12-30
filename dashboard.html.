@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c32">
+<title>AI HealthCheck Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#071c32;color:white;font-family:Arial,sans-serif}
+h1{color:#55e5ce}
+p{color:#c4d7e3;line-height:1.6}
+.header{padding:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#102b43;padding:18px;border-radius:15px;text-decoration:none;color:white;border:1px solid #24465c}
+.card h3{margin:12px 0 8px}
+.card p{font-size:13px}
+.emoji{font-size:32px}
+.emergency{background:#51232c;padding:18px;border-radius:15px;margin-top:22px}
+a.call{color:white;font-weight:bold}
+</style>
+</head>
+<body>
+
+<a href="index.html" style="color:#55e5ce">← Home</a>
+
+<div class="header">
+<h1>💚 Health Dashboard</h1>
+<p>Welcome to your AI HealthCheck centre. Choose a checkup to get started.</p>
+</div>
+
+<div class="grid">
+
+<a class="card" href="face.html">
+<div class="emoji">📸</div>
+<h3>Face Checkup</h3>
+<p>Camera, photo upload and visible skin concerns.</p>
+</a>
+
+<a class="card" href="body.html">
+<div class="emoji">🧍</div>
+<h3>Body Checkup</h3>
+<p>Physical measurements and lifestyle assessment.</p>
+</a>
+
+<a class="card" href="symptoms.html">
+<div class="emoji">🩺</div>
+<h3>Symptom Checkup</h3>
+<p>Record symptoms and review emergency warning signs.</p>
+</a>
+
+<a class="card" href="ai-doctor.html">
+<div class="emoji">🤖</div>
+<h3>AI Doctor</h3>
+<p>Chat with the demonstration health assistant.</p>
+</a>
+
+</div>
+
+<div class="emergency">
+<h3>🚨 Emergency Support</h3>
+<p>For severe chest pain, serious breathing difficulty, unconsciousness or stroke warning signs, seek emergency care immediately.</p>
+<a class="call" href="tel:112">📞 Call India's Emergency Number: 112</a>
+</div>
+
+<p style="font-size:12px;margin-top:25px">AI HealthCheck is an educational prototype, not a medical diagnosis service. Consult a qualified doctor for medical advice.</p>
+
+</body>
+</html>
