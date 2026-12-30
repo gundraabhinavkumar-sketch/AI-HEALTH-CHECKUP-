@@ -76,7 +76,18 @@ sessionStorage.setItem("faceReport", result.innerText);
 
 <p><b>Privacy:</b> Camera and photo previews stay in this browser page. They are not sent to an AI service or stored by this demo.</p>
 <p><b>Medical notice:</b> This page does not diagnose diseases. A photograph cannot reliably identify internal health conditions. Seek medical advice for concerning or changing skin features.</p>
+function importCheckups() {
+  const face = sessionStorage.getItem("faceReport") || "No face report saved.";
+  const body = sessionStorage.getItem("bodyReport") || "No body report saved.";
+  const symptoms = sessionStorage.getItem("symptomReport") || "No symptom report saved.";
 
+  document.getElementById("concerns").value =
+    [face, symptoms].join("\n\n");
+
+  document.getElementById("measurements").value = body;
+
+  alert("Checkup summaries imported!");
+}
 <script>
 let stream=null;
 
