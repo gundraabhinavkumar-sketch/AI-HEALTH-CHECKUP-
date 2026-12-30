@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI HealthCheck - Symptom Checker</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f7fa;margin:0;color:#183047}
+header{background:#087f8c;color:white;padding:22px;text-align:center}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px}
+label{display:block;margin:12px 0}
+input,select,textarea,button{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e2;border-radius:8px;font-size:16px}
+button{background:#087f8c;color:white;border:0;font-weight:bold}
+.result{padding:16px;border-radius:10px;margin-top:15px;background:#e7f6f5}
+.emergency{background:#ffeded;border:2px solid #c62828;color:#8b1010}
+</style>
+</head>
+<body>
+<header>
+<h1>💚 AI HealthCheck</h1>
+<p>Symptom Checker</p>
+</header>
+<main>
+<div class="card">
+<h2>1. Select your symptoms</h2>
+<p>Select all that apply.</p>
+<label><input type="checkbox" class="symptom" value="Headache"> Headache</label>
+<label><input type="checkbox" class="symptom" value="Fever"> Fever</label>
+<label><input type="checkbox" class="symptom" value="Cough"> Cough</label>
+<label><input type="checkbox" class="symptom" value="Fatigue"> Fatigue</label>
+<label><input type="checkbox" class="symptom" value="Dizziness"> Dizziness</label>
+<label><input type="checkbox" class="symptom" value="Nausea"> Nausea</label>
+<label><input type="checkbox" class="symptom" value="Chest discomfort"> Chest discomfort</label>
+<label><input type="checkbox" class="symptom" value="Other"> Other</label>
+<textarea id="other" placeholder="Describe other symptoms (optional)"></textarea>
+</div>
+
+<div class="card">
+<h2>2. Symptom details</h2>
+<label>How long have you had these symptoms?</label>
+<select id="duration">
+<option value="">Choose</option>
+<option>Started today</option>
+<option>2–3 days</option>
+<option>4–7 days</option>
+<option>More than one week</option>
+</select>
+<label>How severe are they?</label>
+<select id="severity">
+<option value="">Choose</option>
+<option>Mild</option>
+<option>Moderate</option>
+<option>Severe</option>
+</select>
+</div>
+
+<div class="card">
+<h2>3. Emergency warning signs</h2>
+<p>Are you experiencing any of these right now?</p>
+<label><input type="checkbox" class="warning" value="Severe breathing difficulty"> Severe breathing difficulty</label>
+<label><input type="checkbox" class="warning" value="Severe chest pain"> Severe chest pain</label>
+<label><input type="checkbox" class="warning" value="Sudden one-sided weakness or speech difficulty"> Sudden one-sided weakness or speech difficulty</label>
+<label><input type="checkbox" class="warning" value="Unconsciousness or not responding normally"> Unconsciousness or not responding normally</label>
+<label><input type="checkbox" class="warning" value="Severe allergic swelling with breathing difficulty"> Severe allergic swelling with breathing difficulty</label>
+<label><input type="checkbox" class="warning" value="Uncontrolled heavy bleeding"> Uncontrolled heavy bleeding</label>
+</div>
+
+<div class="card">
+<button onclick="generate()">Review my symptoms</button>
+<div id="result" class="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h3>Medical disclaimer</h3>
+<p>This is an educational screening tool, not a diagnosis. It cannot rule out an emergency or replace a healthcare professional.</p>
+</div>
+</main>
+
+<script>
+function generate(){
+const symptoms=[...document.querySelectorAll(".symptom:checked")].map(x=>x.value);
+const warnings=[...document.querySelectorAll(".warning:checked")].map(x=>x.value);
+const duration=document.getElementById("duration").value;
+const severity=document.getElementById("severity").value;
+const other=document.getElementById("other").value.trim();
+const result=document.getElementById("result");
+
+if(warnings.length){
+result.className="result emergency";
+result.innerHTML="<h2>URGENT MEDICAL HELP</h2><p>One or more emergency warning signs were selected:</p><p>"+warnings.join(", ")+"</p><p>Call emergency services now. In India, call 112. Do not wait for this website or an AI response. Do not drive yourself if seriously unwell.</p>";
+return;
+}
+if(!symptoms.length||!duration||!severity){
+alert("Please select symptoms, duration and severity.");
+return;
+}
+result.className="result";
+result.innerHTML="<h2>Your symptom summary</h2>"+
+"<p><b>Symptoms:</b> "+symptoms.join(", ")+"</p>"+
+"<p><b>Other details:</b> "+(other||"None entered")+"</p>"+
+"<p><b>Duration:</b> "+duration+"</p>"+
+"<p><b>Severity:</b> "+severity+"</p>"+
+"<h3>Next steps</h3>"+
+"<p>This tool cannot determine the cause. Seek medical advice if symptoms are severe, persistent, worsening or concerning. If an emergency warning sign develops, seek emergency care immediately.</p>"+
+"<p>Rest and maintain fluids if appropriate. Do not start medicines based only on this tool.</p>";
+}
+</script>
+</body>
+</html>
