@@ -1,0 +1,10 @@
+{
+  "name": "AI HealthCheck",
+  "short_name": "HealthCheck",
+  "description": "Personal health checkup and wellness assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#0d9488",
+  "orientation": "portrait"
+}
